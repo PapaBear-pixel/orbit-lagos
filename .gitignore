@@ -1,0 +1,21 @@
+# Build output
+*.apk
+*.aab
+build/
+.gradle/
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Node (if the PICO CLI is installed in this repo)
+node_modules/
+
+# Secrets — never commit API keys
+*.key
+.env

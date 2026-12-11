@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit Lagos — A Spatial Atlas of Lagos | PICO Space Program</title>
+<meta name="description" content="Orbit Lagos: a spatial atlas of Lagos, Nigeria. Eight landmarks float around you in 3D space — explore them, pin windows, and ask Ada, the AI guide. Built for the PICO Space Program hackathon. No headset needed; runs in a browser.">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="scene-container" aria-label="3D spatial scene of Lagos landmarks"></div>
+
+<!-- HUD -->
+<header id="hud">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◉</div>
+    <div>
+      <h1>ORBIT LAGOS</h1>
+      <p>A spatial atlas of Lagos, Nigeria</p>
+    </div>
+  </div>
+  <div class="hud-right">
+    <span id="clock" class="pill">Lagos — --:--</span>
+    <span class="pill">No headset needed</span>
+  </div>
+</header>
+
+<!-- Category filters -->
+<nav id="filters" aria-label="Filter landmarks by category">
+  <button data-cat="All" class="active">All places</button>
+  <button data-cat="Culture">Culture</button>
+  <button data-cat="Modern">Modern</button>
+  <button data-cat="Nature">Nature</button>
+  <button data-cat="Markets">Markets</button>
+</nav>
+
+<!-- Controls -->
+<div id="controls">
+  <button id="btn-tour" title="Fly through every landmark">▶ Guided tour</button>
+  <button id="btn-reset" title="Return to the home view">⟲ Reset view</button>
+  <button id="btn-help" title="How to use this space">? Help</button>
+  <span id="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Click a panel to open it</span>
+</div>
+
+<!-- Detail panel (HTML overlay) -->
+<aside id="detail" class="hidden" aria-live="polite">
+  <button id="detail-close" aria-label="Close panel">×</button>
+  <p id="detail-cat" class="eyebrow"></p>
+  <h2 id="detail-name"></h2>
+  <p id="detail-meta" class="meta"></p>
+  <p id="detail-blurb"></p>
+  <ul id="detail-facts"></ul>
+  <div class="detail-actions">
+    <button id="btn-pin">📌 Pin as floating window</button>
+    <button id="btn-ask">Ask Ada about this</button>
+  </div>
+</aside>
+
+<!-- Pinned spatial windows counter -->
+<div id="pinned-bar" class="hidden">
+  <span id="pinned-count">0 pinned windows</span>
+  <button id="btn-unpin-all">Unpin all</button>
+</div>
+
+<!-- AI guide -->
+<section id="guide" aria-label="Ada, your AI guide">
+  <button id="guide-toggle" aria-expanded="false">
+    <span class="avatar" aria-hidden="true">A</span>
+    <span class="guide-label"><strong>Ada</strong> · AI guide</span>
+    <span id="guide-chevron">▲</span>
+  </button>
+  <div id="guide-body" class="hidden">
+    <div id="guide-log" role="log" aria-live="polite"></div>
+    <form id="guide-form">
+      <input id="guide-input" type="text" placeholder="Ask about Lagos…" autocomplete="off" aria-label="Ask Ada about Lagos">
+      <button type="submit">Send</button>
+    </form>
+    <p class="guide-note" id="guide-note">Ada answers from the atlas on this device. Optional: add an OpenAI-compatible key in Settings to use a frontier model instead.</p>
+    <details id="guide-settings">
+      <summary>Frontier model settings</summary>
+      <label>OpenAI-compatible API key (kept in memory only, never saved)
+        <input id="api-key" type="password" placeholder="sk-…" autocomplete="off">
+      </label>
+      <label>Model
+        <input id="api-model" type="text" value="gpt-4o-mini" autocomplete="off">
+      </label>
+      <p class="guide-note">With a key, Ada calls the model with the atlas as context. Without one, she answers locally — the demo works fully offline.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Help overlay -->
+<div id="help" class="hidden" role="dialog" aria-label="How to use Orbit Lagos">
+  <div class="help-card">
+    <button id="help-close" aria-label="Close help">×</button>
+    <h2>Welcome to Orbit Lagos</h2>
+    <p>Eight Lagos landmarks float around you in 3D space. This is a spatial app: instead of a flat list, places live in a room you can move through.</p>
+    <ul>
+      <li><strong>Drag</strong> to orbit the space. <strong>Scroll / pinch</strong> to zoom.</li>
+      <li><strong>Click a floating panel</strong> to open its story, facts and photos.</li>
+      <li><strong>Pin as floating window</strong> to keep up to three places open in space at once — a multi-window spatial layout, like PICO's.</li>
+      <li><strong>Ask Ada</strong> (bottom right) anything about Lagos. She answers from the atlas, or from a frontier model if you add a key.</li>
+      <li><strong>Guided tour</strong> flies you from place to place automatically.</li>
+    </ul>
+    <p class="muted">Built for the PICO Space Program hackathon (Android track). The native PICO build lives in <code>android/</code>; this web build is the same experience running in a browser, no headset required.</p>
+  </div>
+</div>
+
+<!-- Loading / error -->
+<div id="loading"><div class="spinner" aria-hidden="true"></div><p>Loading Lagos…</p></div>
+<div id="fatal" class="hidden"><p>Could not start the 3D scene. Your browser needs WebGL — try a recent Chrome, Edge or Firefox.</p></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
